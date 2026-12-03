@@ -90,7 +90,7 @@
 }
 
 .table-container th {
-	padding: 1rem 1.5rem;
+	padding: 1rem;
 	font-weight: 600;
 	font-size: 0.85rem;
 	color: var(--table-th-text);
@@ -103,12 +103,6 @@
 }
 
 /* Header border-radius matching outer container */
-.table-container th:first-child {
-	border-top-left-radius: 12px;
-}
-.table-container th:last-child {
-	border-top-right-radius: 12px;
-}
 
 .table-container tbody tr {
 	border-bottom: 1px solid var(--table-border-color);
@@ -126,7 +120,7 @@
 }
 
 .table-container td {
-	padding: 1.1rem 1.5rem;
+	padding: 1rem;
 	font-size: 0.95rem;
 	color: var(--table-text-secondary);
 	transition: color 0.3s;
