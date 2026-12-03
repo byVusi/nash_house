@@ -1,109 +1,161 @@
 @import url(typography.css);
 @import url(colors.css);
 
-/* Base container with shadow and round corners */
-.table-container {
-	font-family: "Inter", sans-serif;
-	margin: 2rem auto;
-	max-width: 800px;
-	background: #ffffff;
-	border-radius: 12px;
-	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-	border: 1px solid #f0f0f0;
-	overflow-x: auto; /* Ensures responsiveness */
+/* ==========================================
+   Table-Specific Styling & Themes
+   ========================================== */
+
+/* 1. Theme Configuration & Variable Mapping */
+:root {
+	--table-bg-surface: var(--white);
+	--table-border-color: var(--gray-200);
+	--table-text-primary: var(--gray-900);
+	--table-text-secondary: var(--gray-600);
+	--table-text-muted: var(--gray-500);
+	--table-th-bg: var(--gray-100);
+	--table-th-text: var(--gray-700);
+	--table-row-hover: var(--gray-100);
+
+	--table-badge-gold-bg: var(--yellow-100);
+	--table-badge-gold-text: var(--yellow-800);
+	--table-badge-default-bg: var(--gray-100);
+	--table-badge-default-text: var(--gray-700);
+
+	--table-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-table {
+@media (prefers-color-scheme: dark) {
+	:root {
+		--table-bg-surface: var(--gray-900);
+		--table-border-color: var(--gray-800);
+		--table-text-primary: var(--white);
+		--table-text-secondary: var(--gray-300);
+		--table-text-muted: var(--gray-500);
+		--table-th-bg: var(--gray-800);
+		--table-th-text: var(--gray-300);
+		--table-row-hover: rgba(255, 255, 255, 0.02);
+
+		--table-badge-gold-bg: var(--yellow-900);
+		--table-badge-gold-text: var(--yellow-300);
+		--table-badge-default-bg: var(--gray-800);
+		--table-badge-default-text: var(--gray-300);
+
+		--table-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+	}
+}
+
+/* 2. Core Layout & Container */
+.table-container {
+	font-family: "Inter", system-ui, sans-serif;
+	margin: 2rem auto;
+	max-width: 800px;
+	background-color: var(--table-bg-surface);
+	border-radius: 12px;
+	box-shadow: var(--table-shadow);
+	border: 1px solid var(--table-border-color);
+	overflow-x: auto; /* Handles responsiveness on small screens */
+	transition:
+		background-color 0.3s,
+		border-color 0.3s,
+		box-shadow 0.3s;
+}
+
+.table-container table {
 	width: 100%;
 	border-collapse: collapse;
 	text-align: left;
 }
 
-/* Captions & Titles */
-caption {
+/* 3. Typography & Structure */
+.table-container caption {
 	font-size: 1.25rem;
 	font-weight: 700;
-	color: #1e293b;
+	color: var(--table-text-primary);
 	text-align: left;
 	padding: 1.5rem 1.5rem 0.5rem 1.5rem;
 	caption-side: top;
+	transition: color 0.3s;
 }
 
-caption span {
+.table-container caption span {
 	font-size: 0.9rem;
 	font-weight: 400;
-	color: #64748b;
+	color: var(--table-text-muted);
 	display: block;
 	margin-top: 0.25rem;
 }
 
-/* Table Header */
-thead tr {
-	border-bottom: 2px solid #f1f5f9;
+.table-container thead tr {
+	border-bottom: 2px solid var(--table-border-color);
 }
 
-th {
+.table-container th {
 	padding: 1rem 1.5rem;
 	font-weight: 600;
 	font-size: 0.85rem;
-	color: #475569;
+	color: var(--table-th-text);
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
-	background-color: #f8fafc;
+	background-color: var(--table-th-bg);
+	transition:
+		background-color 0.3s,
+		color 0.3s;
 }
 
-th:first-child {
+/* Header border-radius matching outer container */
+.table-container th:first-child {
 	border-top-left-radius: 12px;
 }
-th:last-child {
+.table-container th:last-child {
 	border-top-right-radius: 12px;
 }
 
-/* Table Body */
-tbody tr {
-	border-bottom: 1px solid #f1f5f9;
-	transition: background-color 0.2s ease;
+.table-container tbody tr {
+	border-bottom: 1px solid var(--table-border-color);
+	transition:
+		background-color 0.2s ease,
+		border-color 0.3s;
 }
 
-tbody tr:last-child {
+.table-container tbody tr:last-child {
 	border-bottom: none;
 }
 
-/* Hover Effect */
-tbody tr:hover {
-	background-color: #f8fafc;
+.table-container tbody tr:hover {
+	background-color: var(--table-row-hover);
 }
 
-td {
+.table-container td {
 	padding: 1.1rem 1.5rem;
 	font-size: 0.95rem;
-	color: #334155;
+	color: var(--table-text-secondary);
+	transition: color 0.3s;
 }
 
-/* Aligning numbers/positions to the right for balance */
-.text-right {
+/* Utility utility and badging alignment */
+.table-container .text-right {
 	text-align: right;
 }
 
-/* Position badges to make rankings pop */
-.badge {
+.table-container .badge {
 	display: inline-block;
 	padding: 0.25rem 0.75rem;
 	border-radius: 50px;
 	font-weight: 600;
 	font-size: 0.85rem;
+	transition:
+		background-color 0.3s,
+		color 0.3s;
 }
 
-/* Specific highlight for 1st place */
-.badge.rank-1st {
-	background-color: #fef3c7;
-	color: #d97706;
+.table-container .badge.rank-1st {
+	background-color: var(--table-badge-gold-bg);
+	color: var(--table-badge-gold-text);
 }
 
-/* Default look for the other rank tags */
-.badge.rank-others {
-	background-color: #f1f5f9;
-	color: #475569;
+.table-container .badge.rank-others {
+	background-color: var(--table-badge-default-bg);
+	color: var(--table-badge-default-text);
 }
 
 .dropdown-item:not(.active) {
