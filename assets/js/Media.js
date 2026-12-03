@@ -37,5 +37,8 @@ for (let i = 0; i < 6; i++) {
 media.push(
 	new Media("2026-10-26", "assets/media/images/gallery/2026/2026-nash-6.jpg"),
 );
+media.push(
+	new Media("2026-12-03", "assets/media/images/gallery/2026/2026-nash-7.jpg"),
+);
 
 export const sortedMedia = sortObjectsByDate(media, "date", false);
