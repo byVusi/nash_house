@@ -83,6 +83,17 @@ const news = [
 		"assets/media/images/classes/2026_matrics.png",
 		"Photos of students from the class of 2026",
 	),
+
+	new News(
+		"Academically Speaking",
+		"Josh Hall, House Prefect",
+		[
+			"It's been a successful year for Nash House academically with boys across all grades working hard and achieving some excellent results. Five boys, in particular, finished in the Top 10 of their respective forms, so we would like to recognise them for the effort and commitment shown throughout the year in the classroom.",
+		],
+		"/nash_house/assets/articles/2026_top_academics.html",
+		"2026-12-03",
+		"assets/media/images/gallery/2026/2026-nash-7.jpg",
+	),
 ];
 
 export const sortedNews = sortObjectsByDate(news, "date", false);

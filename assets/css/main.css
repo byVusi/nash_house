@@ -1,6 +1,111 @@
 @import url(typography.css);
 @import url(colors.css);
 
+/* Base container with shadow and round corners */
+.table-container {
+	font-family: "Inter", sans-serif;
+	margin: 2rem auto;
+	max-width: 800px;
+	background: #ffffff;
+	border-radius: 12px;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+	border: 1px solid #f0f0f0;
+	overflow-x: auto; /* Ensures responsiveness */
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+/* Captions & Titles */
+caption {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #1e293b;
+	text-align: left;
+	padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+	caption-side: top;
+}
+
+caption span {
+	font-size: 0.9rem;
+	font-weight: 400;
+	color: #64748b;
+	display: block;
+	margin-top: 0.25rem;
+}
+
+/* Table Header */
+thead tr {
+	border-bottom: 2px solid #f1f5f9;
+}
+
+th {
+	padding: 1rem 1.5rem;
+	font-weight: 600;
+	font-size: 0.85rem;
+	color: #475569;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	background-color: #f8fafc;
+}
+
+th:first-child {
+	border-top-left-radius: 12px;
+}
+th:last-child {
+	border-top-right-radius: 12px;
+}
+
+/* Table Body */
+tbody tr {
+	border-bottom: 1px solid #f1f5f9;
+	transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child {
+	border-bottom: none;
+}
+
+/* Hover Effect */
+tbody tr:hover {
+	background-color: #f8fafc;
+}
+
+td {
+	padding: 1.1rem 1.5rem;
+	font-size: 0.95rem;
+	color: #334155;
+}
+
+/* Aligning numbers/positions to the right for balance */
+.text-right {
+	text-align: right;
+}
+
+/* Position badges to make rankings pop */
+.badge {
+	display: inline-block;
+	padding: 0.25rem 0.75rem;
+	border-radius: 50px;
+	font-weight: 600;
+	font-size: 0.85rem;
+}
+
+/* Specific highlight for 1st place */
+.badge.rank-1st {
+	background-color: #fef3c7;
+	color: #d97706;
+}
+
+/* Default look for the other rank tags */
+.badge.rank-others {
+	background-color: #f1f5f9;
+	color: #475569;
+}
+
 .dropdown-item:not(.active) {
 	opacity: 0.5;
 }
