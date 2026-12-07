@@ -40,5 +40,8 @@ media.push(
 media.push(
 	new Media("2026-12-03", "assets/media/images/gallery/2026/2026-nash-7.jpg"),
 );
+media.push(
+	new Media("2026-12-07", "assets/media/images/gallery/2026/2026-nash-8.jpg"),
+);
 
 export const sortedMedia = sortObjectsByDate(media, "date", false);
